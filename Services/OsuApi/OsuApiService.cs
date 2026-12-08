@@ -16,6 +16,7 @@ class OsuApiService(IMapper mapper, IPlayerService playerService, IConfiguration
     private readonly IMapper _mapper = mapper;
     private readonly IPlayerService _playerService = playerService;
     private readonly IConfiguration _config = config;
+    
 
     public async Task<string> GetToken()
     {
@@ -241,9 +242,9 @@ class OsuApiService(IMapper mapper, IPlayerService playerService, IConfiguration
 
     public async Task<List<GameV1>> GetMatchGamesV1Async(long matchId)
     {
-        var key = Environment.GetEnvironmentVariable("OSU_API_V1_KEY")!;
-
+        var key = _config["OSU_API_V1_KEY"]!;
         var url = new Uri($"https://osu.ppy.sh/api/get_match?mp={matchId}&k={key}");
+
         using (HttpClient http = new HttpClient())
         {
             http.DefaultRequestHeaders.Add("Accept", "application/json");
